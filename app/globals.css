@@ -1,0 +1,379 @@
+:root {
+  --paper: #eff1f0;
+  --ink: #171a19;
+  --muted: #5c6461;
+  --rule: #d2d7d5;
+  --accent: #1f4b45;
+  --measure: 62ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141716;
+    --ink: #e8ebe9;
+    --muted: #8b938f;
+    --rule: #2b302e;
+    --accent: #7fbdae;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 6rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.portrait {
+  width: 8.5rem;
+  height: 10.5rem;
+  object-fit: cover;
+  display: block;
+  background: var(--rule);
+  filter: grayscale(1) contrast(1.03);
+  border-radius: 1px;
+}
+
+.name {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 9vw, 4.15rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.85rem;
+}
+
+.standfirst {
+  margin: 0 0 1.4rem;
+  max-width: var(--measure);
+}
+
+.links {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  margin-top: 4.25rem;
+}
+
+.section > h2 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+
+.sectionRule {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+/* ---------- experience: a single rail with ticks ---------- */
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the rail sits on the column boundary between date and role */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 10.25rem;
+  top: 1.9rem;
+  bottom: 1.6rem;
+  width: 1px;
+  background: var(--rule);
+}
+
+.stint {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0 1.5rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+.stint:last-child {
+  border-bottom: 0;
+}
+
+/* tick mark on the rail */
+.stint::before {
+  content: "";
+  position: absolute;
+  left: 10.25rem;
+  top: 1.9rem;
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+
+.stint[data-current="true"]::before {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.when {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.5;
+  padding-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.stint h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.org {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.note {
+  margin: 0.5rem 0 0;
+  max-width: var(--measure);
+  font-size: 1rem;
+}
+
+/* ---------- projects ---------- */
+
+.projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project:last-child {
+  border-bottom: 0;
+}
+
+.stack {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.55;
+  padding-top: 0.25rem;
+  margin: 0;
+}
+
+.stack span {
+  display: block;
+}
+
+.project h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+  line-height: 1.35;
+}
+
+.blurb {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: 1rem;
+}
+
+.figures {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+}
+
+.figures li {
+  white-space: nowrap;
+}
+
+.figures b {
+  font-weight: 500;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 1px;
+}
+
+.figures span {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-left: 0.3rem;
+}
+
+.repo {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  margin: 0.75rem 0 0;
+}
+
+footer {
+  margin-top: 3rem;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 38rem) {
+  .stint,
+  .project {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .when {
+    padding-top: 0;
+    order: -1;
+  }
+
+  .stack {
+    padding-top: 0.35rem;
+  }
+
+  .stack span {
+    display: inline;
+  }
+
+  .stack span:not(:last-child)::after {
+    content: ", ";
+  }
+
+  /* rail moves to the far left on narrow screens */
+  .timeline {
+    padding-left: 1.15rem;
+  }
+
+  .timeline::before {
+    left: 3px;
+  }
+
+  .stint::before {
+    left: 3px;
+    top: 1.75rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .page {
+    padding-top: 3rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .portrait {
+    width: 7rem;
+    height: 8.75rem;
+  }
+
+  .section {
+    margin-top: 3.25rem;
+  }
+}
+
+/* ---------- one page-load reveal ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero,
+  .section {
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  .section {
+    animation-delay: 0.09s;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
