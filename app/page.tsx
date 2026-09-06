@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { experience, profile, projects } from "./content";
 
 export default function Home() {
@@ -9,16 +10,14 @@ export default function Home() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="portrait"
-          src="/photo.jpg"
+          src="/image.jpg"
           alt={`${first} ${last}`}
-          width={136}
-          height={168}
+          width={336}
+          height={416}
         />
-        <div>
+        <div className="heroText">
           <h1 className="name">
-            {first}
-            <br />
-            {last}
+            {first} {last}
           </h1>
           <p className="standfirst">{profile.standfirst}</p>
           <ul className="links">
@@ -42,11 +41,8 @@ export default function Home() {
               data-current={stint.current ? "true" : "false"}
             >
               <p className="when">{stint.when}</p>
-              <div>
-                <h3>{stint.role}</h3>
-                <p className="org">{stint.org}</p>
-                {stint.note ? <p className="note">{stint.note}</p> : null}
-              </div>
+              <h3>{stint.role}</h3>
+              <p className="org">{stint.org}</p>
             </li>
           ))}
         </ol>
@@ -55,33 +51,28 @@ export default function Home() {
       <section className="section">
         <h2>Projects</h2>
         <hr className="sectionRule" />
-        <ul className="projects">
-          {projects.map((project) => (
-            <li className="project" key={project.title}>
-              <p className="stack">
-                {project.stack.map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-              </p>
-              <div>
-                <h3>{project.title}</h3>
-                <p className="blurb">{project.blurb}</p>
-                {project.figures ? (
-                  <ul className="figures">
-                    {project.figures.map((figure) => (
-                      <li key={figure.label}>
-                        <b>{figure.value}</b>
-                        <span>{figure.label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {project.repo ? (
-                  <p className="repo">
-                    <a href={project.repo}>View the repository</a>
-                  </p>
-                ) : null}
-              </div>
+        <ul className="cards">
+          {projects.map((project, index) => (
+            <li
+              className="cardCell"
+              key={project.slug}
+              style={{ "--i": index } as React.CSSProperties}
+            >
+              <Link className="card" href={`/projects/${project.slug}`}>
+                <span className="cardShot">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={project.image} alt="" width={1600} height={1000} />
+                </span>
+                <span className="cardText">
+                  <span className="cardNum">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="cardTitle">{project.title}</span>
+                  <span className="cardGo">
+                    Read more<i aria-hidden="true">→</i>
+                  </span>
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

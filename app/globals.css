@@ -1,20 +1,13 @@
+/* one light palette - white ground, neutral greys, a single accent */
 :root {
-  --paper: #eff1f0;
-  --ink: #171a19;
-  --muted: #5c6461;
-  --rule: #d2d7d5;
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #17181a;
+  --muted: #6e7377;
+  --rule: #e6e7e8;
   --accent: #1f4b45;
+  --accent-soft: rgba(31, 75, 69, 0.05);
   --measure: 62ch;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #141716;
-    --ink: #e8ebe9;
-    --muted: #8b938f;
-    --rule: #2b302e;
-    --accent: #7fbdae;
-  }
 }
 
 *,
@@ -38,9 +31,10 @@ body {
 }
 
 .page {
-  max-width: 46rem;
+  /* only a backstop for very large displays - otherwise full width */
+  max-width: 120rem;
   margin: 0 auto;
-  padding: 4.5rem 1.5rem 6rem;
+  padding: 3.25rem 3rem 3.5rem;
 }
 
 a {
@@ -64,32 +58,31 @@ a:focus-visible {
 
 .hero {
   display: grid;
-  grid-template-columns: 8.5rem 1fr;
-  gap: 2rem;
+  grid-template-columns: 21rem minmax(0, 1fr);
+  gap: 0 3rem;
   align-items: start;
 }
 
 .portrait {
-  width: 8.5rem;
-  height: 10.5rem;
+  width: 21rem;
+  height: 26rem;
   object-fit: cover;
   display: block;
   background: var(--rule);
-  filter: grayscale(1) contrast(1.03);
   border-radius: 1px;
 }
 
 .name {
   font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
-  font-size: clamp(2.6rem, 9vw, 4.15rem);
-  line-height: 0.94;
+  font-size: clamp(2.4rem, 6.5vw, 7rem);
+  line-height: 1.02;
   letter-spacing: -0.035em;
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.9rem;
 }
 
 .standfirst {
-  margin: 0 0 1.4rem;
+  margin: 0;
   max-width: var(--measure);
 }
 
@@ -100,14 +93,14 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 0.35rem 1.4rem;
   padding: 0;
-  margin: 0;
+  margin: 1.5rem 0 0;
   list-style: none;
 }
 
 /* ---------- sections ---------- */
 
 .section {
-  margin-top: 4.25rem;
+  margin-top: 3rem;
 }
 
 .section > h2 {
@@ -123,167 +116,482 @@ a:focus-visible {
   margin: 0;
 }
 
-/* ---------- experience: a single rail with ticks ---------- */
+/* ---------- experience: one horizontal rail, oldest to newest ---------- */
 
 .timeline {
-  position: relative;
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  /* no column gap: each column's rail runs edge to edge, so the segments
+     meet and read as one continuous line, however many columns there are */
+  column-gap: 0;
+  row-gap: 2.25rem;
+  margin: 2rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-/* the rail sits on the column boundary between date and role */
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 10.25rem;
-  top: 1.9rem;
-  bottom: 1.6rem;
-  width: 1px;
-  background: var(--rule);
-}
-
 .stint {
-  display: grid;
-  grid-template-columns: 11rem 1fr;
-  gap: 0 1.5rem;
-  padding: 1.35rem 0;
-  border-bottom: 1px solid var(--rule);
   position: relative;
+  /* the gutter lives inside the column, under the rail */
+  padding: 2rem 1.75rem 0 0;
 }
 
-.stint:last-child {
-  border-bottom: 0;
-}
-
-/* tick mark on the rail */
 .stint::before {
   content: "";
   position: absolute;
-  left: 10.25rem;
-  top: 1.9rem;
-  width: 7px;
-  height: 7px;
-  margin-left: -3px;
+  top: 5px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
+}
+
+.stint::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: var(--paper);
   box-shadow: inset 0 0 0 1px var(--muted);
 }
 
-.stint[data-current="true"]::before {
+.stint[data-current="true"]::after {
   background: var(--accent);
   box-shadow: none;
 }
 
 .when {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--muted);
   line-height: 1.5;
-  padding-top: 0.2rem;
   font-variant-numeric: tabular-nums;
-  margin: 0;
+  margin: 0 0 0.55rem;
 }
 
 .stint h3 {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 600;
   margin: 0;
   line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 .org {
-  margin: 0.1rem 0 0;
+  margin: 0.4rem 0 0;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-family: var(--font-display), system-ui, sans-serif;
 }
 
-.note {
-  margin: 0.5rem 0 0;
-  max-width: var(--measure);
-  font-size: 1rem;
-}
+/* ---------- projects: a row of cards ---------- */
 
-/* ---------- projects ---------- */
-
-.projects {
-  margin: 0;
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin: 1.6rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.project {
-  display: grid;
-  grid-template-columns: 11rem 1fr;
-  gap: 0 1.5rem;
-  padding: 1.5rem 0;
+.card {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--paper);
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 0.25s ease;
+}
+
+.cardShot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--rule);
   border-bottom: 1px solid var(--rule);
 }
 
-.project:last-child {
-  border-bottom: 0;
-}
-
-.stack {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 0.875rem;
-  color: var(--muted);
-  line-height: 1.55;
-  padding-top: 0.25rem;
-  margin: 0;
-}
-
-.stack span {
+.cardShot img {
   display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
-.project h3 {
+.cardText {
+  display: block;
+  padding: 0.95rem 1.15rem 1.05rem;
+}
+
+.cardNum {
+  display: block;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.4rem;
+}
+
+.cardTitle {
+  display: block;
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 1.0625rem;
   font-weight: 600;
-  margin: 0 0 0.4rem;
-  line-height: 1.35;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
 }
 
-.blurb {
+.cardGo {
+  display: block;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--accent);
+  margin-top: 0.7rem;
+}
+
+.cardGo i {
+  font-style: normal;
+  display: inline-block;
+  margin-left: 0.35rem;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.card:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.card:hover .cardTitle,
+.card:focus-visible .cardTitle {
+  color: var(--accent);
+}
+
+.card:hover .cardGo i,
+.card:focus-visible .cardGo i {
+  transform: translateX(0.3rem);
+}
+
+/* ---------- a single project page: one column, read top to bottom ---------- */
+
+.case {
+  /* centre column carries the prose; figures and tables break out wider */
+  --read: 40rem;
+  --wide: 62rem;
+  display: grid;
+  grid-template-columns:
+    1fr
+    min(var(--read), 100%)
+    1fr;
+  margin: 0 auto;
+}
+
+.case > *,
+.block > * {
+  grid-column: 2;
+}
+
+.block {
+  display: grid;
+  grid-template-columns: inherit;
+  grid-column: 1 / -1;
+  margin-top: 3rem;
+}
+
+/* figures and tables step out past the reading measure */
+.shot,
+.shotRow,
+.tableWrap {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(var(--wide), 100%);
+}
+
+.back {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  margin: 0 0 2.75rem;
+}
+
+.caseIndex {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.caseNum {
+  color: var(--accent);
+  letter-spacing: 0.14em;
+}
+
+.caseTitle {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.15rem;
+}
+
+.caseLede {
+  margin: 0 0 2.5rem;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+/* ---------- figures ---------- */
+
+.shot {
   margin: 0;
-  max-width: var(--measure);
-  font-size: 1rem;
 }
 
-.figures {
-  margin: 0.75rem 0 0;
+/* a pair of figures sits side by side, captions aligned under each */
+.shotRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* a figure inside a row is a column of that row, not a page-wide breakout */
+.shotRow .shot {
+  grid-column: auto;
+  justify-self: stretch;
+  width: auto;
+}
+
+.shotRow .shot img {
+  max-height: 22rem;
+  object-fit: contain;
+  background: var(--paper);
+}
+
+.shotRow .shot figcaption {
+  max-width: none;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--rule);
+}
+
+/* tall renders would otherwise tower over the text */
+.shot[data-portrait="true"] img {
+  width: auto;
+  max-width: 100%;
+  max-height: 34rem;
+  margin: 0 auto;
+}
+
+.shot figcaption {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 0.7rem;
+  max-width: var(--read);
+}
+
+.shot[data-portrait="true"] figcaption {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* ---------- meta and figures row ---------- */
+
+.caseMeta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 2.25rem 0 0;
   padding: 0;
+}
+
+.caseMeta dt {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.caseMeta dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.caseFigures {
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--rule);
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 1.5rem;
+  gap: 0.4rem 1.75rem;
   font-variant-numeric: tabular-nums;
   font-size: 1rem;
 }
 
-.figures li {
+.caseFigures li {
   white-space: nowrap;
 }
 
-.figures b {
+.caseFigures b {
   font-weight: 500;
   border-bottom: 2px solid var(--accent);
   padding-bottom: 1px;
 }
 
-.figures span {
+.caseFigures span {
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 0.8125rem;
   color: var(--muted);
   margin-left: 0.3rem;
 }
 
-.repo {
+/* ---------- section blocks ---------- */
+
+.block h2 {
   font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.7rem;
+}
+
+.block p {
+  margin: 0 0 1.05rem;
+}
+
+.block p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* ---------- tables ---------- */
+
+.tableWrap {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+.caseTable {
+  border-collapse: collapse;
+  width: 100%;
   font-size: 0.9375rem;
-  margin: 0.75rem 0 0;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.caseTable th,
+.caseTable td {
+  padding: 0.6rem 1.25rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.caseTable thead th {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom-color: var(--ink);
+  white-space: nowrap;
+}
+
+.caseTable tbody th {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding-right: 1.5rem;
+}
+
+/* the figure after a table should not crowd it */
+.tableWrap + .shot {
+  margin-top: 2rem;
+}
+
+.block p + .shot,
+.block p + .shotRow,
+.block h2 + .shot,
+.block h2 + .shotRow {
+  margin-top: 1.75rem;
+}
+
+.tableWrap + .shotRow {
+  margin-top: 2rem;
+}
+
+/* ---------- prev / next ---------- */
+
+.caseNav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.caseNavItem {
+  text-decoration: none;
+  color: inherit;
+}
+
+.caseNavNext {
+  text-align: right;
+}
+
+.caseNavItem span {
+  display: block;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.caseNavItem b {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: color 0.15s ease;
+}
+
+.caseNavItem:hover b {
+  color: var(--accent);
 }
 
 footer {
@@ -295,48 +603,54 @@ footer {
 
 /* ---------- responsive ---------- */
 
-@media (max-width: 38rem) {
-  .stint,
-  .project {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
+@media (max-width: 78rem) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
   }
+}
 
-  .when {
-    padding-top: 0;
-    order: -1;
-  }
-
-  .stack {
-    padding-top: 0.35rem;
-  }
-
-  .stack span {
-    display: inline;
-  }
-
-  .stack span:not(:last-child)::after {
-    content: ", ";
-  }
-
-  /* rail moves to the far left on narrow screens */
+@media (max-width: 64rem) {
   .timeline {
-    padding-left: 1.15rem;
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .timeline::before {
-    left: 3px;
+  .hero {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: 0 2.25rem;
   }
 
-  .stint::before {
-    left: 3px;
-    top: 1.75rem;
+  .portrait {
+    width: 16rem;
+    height: 19.75rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 38rem) {
+  .caseNav {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .caseNavNext {
+    text-align: left;
   }
 }
 
 @media (max-width: 34rem) {
   .page {
-    padding-top: 3rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 
   .hero {
@@ -345,8 +659,8 @@ footer {
   }
 
   .portrait {
-    width: 7rem;
-    height: 8.75rem;
+    width: 13rem;
+    height: 16rem;
   }
 
   .section {
@@ -358,18 +672,59 @@ footer {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero,
-  .section {
+  .section,
+  .back,
+  .caseHead,
+  .caseShot,
+  .caseMeta,
+  .caseFigures,
+  .caseBody {
     animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
   }
 
-  .section {
+  .section,
+  .caseMeta,
+  .caseFigures,
+  .caseBody {
     animation-delay: 0.09s;
+  }
+
+  /* cards deal themselves in, one after another */
+  .cardCell {
+    animation: cardIn 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    animation-delay: calc(0.14s + var(--i, 0) * 0.08s);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.5);
+  }
+
+  /* focus keeps its accent ring, so it only takes the lift */
+  .card:focus-visible {
+    transform: translateY(-4px);
+  }
+
+  .card:hover .cardShot img,
+  .card:focus-visible .cardShot img {
+    transform: scale(1.05);
   }
 
   @keyframes rise {
     from {
       opacity: 0;
       transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes cardIn {
+    from {
+      opacity: 0;
+      transform: translateY(1rem) scale(0.985);
     }
     to {
       opacity: 1;
