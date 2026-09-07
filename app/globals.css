@@ -230,7 +230,9 @@ a:focus-visible {
 }
 
 .cardText {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 0.95rem 1.15rem 1.05rem;
 }
 
@@ -254,12 +256,22 @@ a:focus-visible {
   transition: color 0.2s ease;
 }
 
+.cardBlurb {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 0.45rem;
+}
+
 .cardGo {
   display: block;
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 0.875rem;
   color: var(--accent);
-  margin-top: 0.7rem;
+  /* pushed to the bottom so all four line up regardless of blurb length */
+  margin-top: auto;
+  padding-top: 0.7rem;
 }
 
 .cardGo i {

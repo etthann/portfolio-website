@@ -3,6 +3,8 @@ export const profile = {
   standfirst:
     "Computer Engineering at Toronto Metropolitan University. I write firmware and robotics software close to the hardware — control loops, sensor drivers, and the boards they run on.",
   location: "Toronto, Ontario",
+  /** The highest-value line on the page - keep the terms current. */
+  availability: "Seeking Winter and Summer 2027 internships.",
   links: [
     { label: "GitHub", href: "https://github.com/etthann" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ethan-ieong" },
@@ -36,14 +38,14 @@ export const experience: Stint[] = [
     when: "Sep 2024 — present",
     role: "Control Systems Project Manager",
     org: "MetRocketry Design Team",
-    note: "Software Lead from 2025, Project Manager from 2026. Avionics and active roll control for a student-built rocket.",
+    note: "Software Lead 2025, Project Manager 2026. Avionics and active roll control.",
     current: true,
   },
   {
     when: "May 2025 — Aug 2025",
     role: "Software Developer Intern",
     org: "First Insurance Funding of Canada",
-    note: "Triaged 500+ static analysis findings across OWASP Top 10 categories and remediated path traversal and SQL injection in a production .NET system.",
+    note: "Remediated path traversal and SQL injection across 500+ static analysis findings.",
   },
   {
     when: "Dec 2025 — present",
@@ -83,8 +85,6 @@ export type Project = {
   /** URL segment for /projects/<slug> */
   slug: string;
   title: string;
-  /** Short label for the card. */
-  short: string;
   /** Card and lead photo. Drop a real file in public/projects/ and point here. */
   image: string;
   imageCaption?: string;

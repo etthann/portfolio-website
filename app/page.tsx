@@ -19,7 +19,10 @@ export default function Home() {
           <h1 className="name">
             {first} {last}
           </h1>
-          <p className="standfirst">{profile.standfirst}</p>
+          <p className="standfirst">
+            {profile.standfirst} Based in {profile.location}.{" "}
+            {profile.availability}
+          </p>
           <ul className="links">
             {profile.links.map((link) => (
               <li key={link.label}>
@@ -68,6 +71,7 @@ export default function Home() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="cardTitle">{project.title}</span>
+                  <span className="cardBlurb">{project.blurb}</span>
                   <span className="cardGo">
                     Read more<i aria-hidden="true">→</i>
                   </span>
