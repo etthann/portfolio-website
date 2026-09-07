@@ -207,10 +207,6 @@ export default async function ProjectPage({
             <span />
           )}
         </nav>
-
-        <footer>
-          <p>{profile.location}</p>
-        </footer>
       </article>
     </main>
   );

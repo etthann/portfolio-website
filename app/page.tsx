@@ -12,8 +12,8 @@ export default function Home() {
           className="portrait"
           src="/image.jpg"
           alt={`${first} ${last}`}
-          width={336}
-          height={416}
+          width={416}
+          height={304}
         />
         <div className="heroText">
           <h1 className="name">
@@ -81,10 +81,6 @@ export default function Home() {
           ))}
         </ul>
       </section>
-
-      <footer>
-        <p>{profile.location}</p>
-      </footer>
     </main>
   );
 }

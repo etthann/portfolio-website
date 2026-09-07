@@ -121,7 +121,7 @@ export const projects: Project[] = [
     context:
       "Intelligent Systems & Robotics / Micro Manufacturing (ISRMM) Laboratory, TMU",
     blurb:
-      "Perception-to-grasp autonomy on a 29-DoF humanoid: find a wheelchair, work out where its push handles sit in 3D, and reach both arms out to take hold of them, with nobody in the loop.",
+      "Finds a wheelchair, locates its push handles in 3D, and takes hold with both arms — nobody in the loop.",
     figures: [
       { value: "500 Hz", label: "control loop" },
       { value: "29", label: "joints commanded" },
@@ -287,7 +287,7 @@ export const projects: Project[] = [
     context: "MetRocketry Design Team",
     with: "Ranvir Singh",
     blurb:
-      "FreeRTOS flight software for a two-stage rocket: a quaternion EKF and an altitude Kalman filter feeding a PID roll controller that drives canard fins, with the board deciding for itself when to bring them live.",
+      "FreeRTOS flight software that estimates attitude in real time and drives canard fins to cancel roll.",
     figures: [
       { value: "10 ms", label: "actuator latency" },
       { value: "6", label: "flight states" },
@@ -443,7 +443,7 @@ export const projects: Project[] = [
     context: "MetRocketry Design Team",
     with: "Ranvir Singh — shared avionics design work",
     blurb:
-      "A four-layer flight computer laid out in KiCad, carrying an IMU, barometer, magnetometer and GPS, with a 50 Ω impedance-matched RF feed and a length-matched SDIO bus to microSD.",
+      "Four-layer KiCad board with a 50 Ω impedance-matched RF feed and a length-matched SDIO bus to microSD.",
     figures: [
       { value: "4", label: "layers" },
       { value: "50 ± 5 Ω", label: "RF feed" },
@@ -600,7 +600,7 @@ export const projects: Project[] = [
     context:
       "Intelligent Systems & Robotics / Micro Manufacturing (ISRMM) Laboratory, TMU",
     blurb:
-      "Nobody has published a dataset of wheelchair push handles shot from a humanoid's point of view, so this generates one — domain-randomized scenes in Isaac Sim, annotated straight into YOLOv8 format.",
+      "Domain-randomized scenes in Isaac Sim, annotated straight into YOLOv8 format — 2,000+ images.",
     figures: [
       { value: "2,000+", label: "images generated" },
       { value: "2", label: "annotated classes" },
