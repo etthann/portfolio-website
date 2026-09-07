@@ -441,7 +441,7 @@ export const projects: Project[] = [
     stack: ["KiCad", "STM32F446", "u-blox NEO-M9N", "RFM69HCW"],
     when: "2025 — 2026",
     context: "MetRocketry Design Team",
-    with: "Ranvir Singh",
+    with: "Ranvir Singh — shared avionics design work",
     blurb:
       "A four-layer flight computer laid out in KiCad, carrying an IMU, barometer, magnetometer and GPS, with a 50 Ω impedance-matched RF feed and a length-matched SDIO bus to microSD.",
     figures: [
@@ -464,6 +464,15 @@ export const projects: Project[] = [
               caption:
                 "The full sheet: MCU and oscillator, the sensor cluster, GPS front end, SD card interface, power input stage and the servo high-side switch.",
             },
+          ],
+        },
+        {
+          heading: "Why these parts",
+          body: [
+            "The STM32F446RE was picked over an Arduino-class board for control and for visibility. Timers, interrupts, the data lines and DMA all get configured directly, and serial-wire debug gives breakpoints and live register inspection rather than print statements — which matters when the bug only shows up under flight timing. The large user base meant there was reference material whenever something did not work.",
+            "Four layers rather than two, in a signal / ground / power / signal stackup, so a continuous ground reference sits under every sensor trace. That plane is what keeps EMI and crosstalk off a noise-sensitive IMU and barometer, and the extra fabrication cost is simply the price of having it.",
+            "The servos run anywhere from 6 to 8.2 V. An early iteration used a buck-boost converter to reach 8.2 V for the extra torque, but running straight off the 7.4 V a 2S li-ion pack already provides gave adequate torque without the converter, so the converter came out.",
+            "An RTOS rather than a bare-metal super-loop, to enforce deterministic timing across concurrent tasks and to make adding or removing a feature a local change instead of a rework of the whole schedule.",
           ],
         },
         {
@@ -555,6 +564,13 @@ export const projects: Project[] = [
               caption:
                 "The input stage: USB-C with ESD protection, the battery OR-ing diode, the power mux and the 3.3 V regulator, with the SWD header alongside.",
             },
+          ],
+        },
+        {
+          heading: "What made it hard",
+          body: [
+            "Mixed-signal noise was the recurring one. The servo rail puts switching noise straight into the IMU if it shares a return path, which is why the ground plane is split at the power entry, the servo driver is ringed with stitching vias, and the sensor lines are routed away from the high-current traces.",
+            "The other was fitting everything inside the control-loop deadline. Polling sensors, running the estimator and logging to SD all compete for the same budget, so priority is assigned rather than left to chance: sensor polling and actuator commands sit at the top, and SD logging is deferred to a low-priority task behind a ring buffer so a slow write can never block the loop.",
           ],
         },
         {
