@@ -29,15 +29,32 @@ function Figure({
   src,
   caption,
   portrait,
+  poster,
 }: {
   src: string;
   caption?: string;
   portrait?: boolean;
+  poster?: string;
 }) {
+  const isVideo = /\.(mp4|webm)$/i.test(src);
+
   return (
     <figure className="shot" data-portrait={portrait ? "true" : "false"}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" />
+      {isVideo ? (
+        // preload="none" so the reel costs nothing until someone presses play
+        <video
+          src={src}
+          poster={poster}
+          controls
+          loop
+          muted
+          playsInline
+          preload="none"
+        />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" />
+      )}
       {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   );

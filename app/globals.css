@@ -391,13 +391,19 @@ a:focus-visible {
   max-width: none;
 }
 
-.shot img {
+.shot img,
+.shot video {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--rule);
   border-radius: 3px;
   background: var(--rule);
+}
+
+.shot video {
+  /* a screen capture is dark - let it sit on its own ground, not the page's */
+  background: #111;
 }
 
 /* tall renders would otherwise tower over the text */

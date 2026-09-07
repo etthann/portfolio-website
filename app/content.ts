@@ -60,7 +60,14 @@ export const experience: Stint[] = [
   },
 ];
 
-export type Figure = { src: string; caption: string; portrait?: boolean };
+export type Figure = {
+  /** An .mp4 here renders as a video player instead of an image. */
+  src: string;
+  caption: string;
+  portrait?: boolean;
+  /** Still frame shown before a video is played. */
+  poster?: string;
+};
 
 /** One block of a project page. Sections read straight down the page. */
 export type Section = {
@@ -256,6 +263,14 @@ export const projects: Project[] = [
           body: [
             "Everything is built and running against the simulated G1: control stack, perception node, synthetic data pipeline, MoveIt2 configuration, SLAM and navigation. The detector resolves both push handles with a metric depth on the exact wrist-camera view the robot grasps from, and the planner turns out coordinated dual-arm motion to arbitrary reachable targets. The stages are assembled into a live end-to-end demo, detect through execute.",
             "The ManipulationController is where the time goes right now — collision scene, IK feasibility checking, and the plan-and-execute path that closes the last gap between a detected centroid and a commanded motion. After that: more synthetic training data, then bring-up on the physical robot.",
+          ],
+          figures: [
+            {
+              src: "/projects/humanoid-control-stack/arm-demo.mp4",
+              poster: "/projects/humanoid-control-stack/arm-demo-poster.jpg",
+              caption:
+                "The end-to-end demo running against the simulated G1: the robot approaching the chair in the Isaac Sim viewport, with the live wrist-camera detections — class, confidence and depth per object — in the window alongside.",
+            },
           ],
         },
       ],
