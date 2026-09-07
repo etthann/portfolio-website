@@ -99,8 +99,7 @@ export const projects: Project[] = [
   {
     slug: "humanoid-control-stack",
     title: "Unitree G1 Humanoid Control Stack",
-    short: "Humanoid Control",
-    image: "/projects/humanoid-lead.jpg",
+    image: "/projects/humanoid-control-stack/lead.jpg",
     imageCaption:
       "The G1 walking up on the target wheelchair inside Isaac Sim, which is where the whole pipeline gets built and validated.",
     stack: [
@@ -166,7 +165,7 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/g1-skill-sim.jpg",
+              src: "/projects/humanoid-control-stack/skill-sim.jpg",
               caption:
                 "The G1 running a skill in Isaac Sim. Same ROS 2 and DDS interfaces as the physical robot, so the control stack cannot tell which one it is driving.",
             },
@@ -181,12 +180,12 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/g1-detection.png",
+              src: "/projects/humanoid-control-stack/detection.png",
               caption:
                 "Detection on the wrist-camera view at grasping distance. Both handles (class 0) and the wheelchair body (class 1), each labelled with the depth resolved for it in metres.",
             },
             {
-              src: "/projects/g1-depth.png",
+              src: "/projects/humanoid-control-stack/depth.png",
               caption:
                 "The filtered depth stream. Depth is what turns a flat bounding box into a real position the arms can be planned to.",
             },
@@ -201,12 +200,12 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/g1-planning-rviz.png",
+              src: "/projects/humanoid-control-stack/planning-rviz.png",
               caption:
                 "Dual-arm planning in RViz2. Voxels are the collision scene the planner checks against, and the interactive marker sets the goal pose.",
             },
             {
-              src: "/projects/g1-grasp.jpg",
+              src: "/projects/humanoid-control-stack/grasp.jpg",
               caption:
                 "Where all of it ends up, seen through the robot's wrist camera: both hands closed on the handles the detector found.",
             },
@@ -220,12 +219,12 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/g1-lio-map.jpg",
+              src: "/projects/humanoid-control-stack/lio-map.jpg",
               caption:
                 "The FAST-LIO2 map built off the simulated Livox MID360 stream, accumulated point cloud and odometry track together.",
             },
             {
-              src: "/projects/g1-lidar-registered.jpg",
+              src: "/projects/humanoid-control-stack/lidar-registered.jpg",
               caption:
                 "LiDAR returns registered against the robot in sim, which is how the sensor mounting and transform tree get confirmed.",
             },
@@ -239,7 +238,7 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/g1-pointcloud.jpg",
+              src: "/projects/humanoid-control-stack/pointcloud.jpg",
               caption:
                 "The same depth data published as a point cloud, viewed in RViz2 next to the LiDAR map.",
             },
@@ -265,8 +264,7 @@ export const projects: Project[] = [
   {
     slug: "rocket-avionics",
     title: "Rocket Avionics and Roll Control",
-    short: "Rocket Avionics",
-    image: "/projects/rocket-avionics.png",
+    image: "/projects/rocket-avionics/lead.png",
     imageCaption:
       "The canards bay: decks carrying the flight computer, battery, servos and the canard fins, stacked on standoffs inside the airframe.",
     stack: ["C", "C++", "STM32F446", "FreeRTOS", "Eigen", "FatFs"],
@@ -293,7 +291,7 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/canard-bay-3.png",
+              src: "/projects/rocket-avionics/canard-bay-3.png",
               caption:
                 "The bay in section. Flight computer on the third deck, battery above it, and the canard shafts and servo linkage on the bottom deck.",
               portrait: true,
@@ -308,7 +306,7 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/canard-bay-1.png",
+              src: "/projects/rocket-avionics/canard-bay-1.png",
               caption:
                 "The fins the state machine brings live. Canards on the lower deck, driven off the servo and linkage directly beneath the flight computer.",
               portrait: true,
@@ -356,7 +354,7 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/canard-bay-2.png",
+              src: "/projects/rocket-avionics/canard-bay-2.png",
               caption:
                 "The deck stack the controller acts through: servo horn and pushrod on the bottom deck, turning a commanded deflection angle into fin rotation.",
               portrait: true,
@@ -422,8 +420,7 @@ export const projects: Project[] = [
   {
     slug: "flight-computer-pcb",
     title: "Flight Computer PCB",
-    short: "Flight Computer",
-    image: "/projects/pcb-render.png",
+    image: "/projects/flight-computer-pcb/lead.png",
     imageCaption:
       "The rendered KiCad model of the board. MCU in the middle, GPS module and antenna port bottom left, USB-C and servo power along the top. The radio module, an Adafruit RFM69HCW, is not shown here; it sits on the header at the right.",
     stack: ["KiCad", "STM32F446", "u-blox NEO-M9N", "RFM69HCW"],
@@ -448,7 +445,7 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/flight-computer-pcb.png",
+              src: "/projects/flight-computer-pcb/schematic.png",
               caption:
                 "The full sheet: MCU and oscillator, the sensor cluster, GPS front end, SD card interface, power input stage and the servo high-side switch.",
             },
@@ -484,7 +481,7 @@ export const projects: Project[] = [
           },
           figures: [
             {
-              src: "/projects/pcb-sch-gps.png",
+              src: "/projects/flight-computer-pcb/sch-gps.png",
               caption:
                 "GPS front end, SD card interface, servo high-side switch and the 7.4 V input.",
             },
@@ -505,12 +502,12 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/pcb-routed.png",
+              src: "/projects/flight-computer-pcb/routed.png",
               caption:
                 "The routed board. Power and servo switching along the top, MCU and SD in the middle, and the GPS module pushed off into the bottom-left corner on its own.",
             },
             {
-              src: "/projects/pcb-pinout.png",
+              src: "/projects/flight-computer-pcb/pinout.png",
               caption:
                 "Pin allocation on the LQFP64. Which side of the chip a signal comes out of ended up driving placement more than the schematic did.",
             },
@@ -524,7 +521,7 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/pcb-sch-mcu.png",
+              src: "/projects/flight-computer-pcb/sch-mcu.png",
               caption:
                 "MCU sheet, oscillator, barometer and the LoRa interface.",
             },
@@ -539,7 +536,7 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/pcb-sch-power.png",
+              src: "/projects/flight-computer-pcb/sch-power.png",
               caption:
                 "The input stage: USB-C with ESD protection, the battery OR-ing diode, the power mux and the 3.3 V regulator, with the SWD header alongside.",
             },
@@ -552,7 +549,7 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/pcb-bringup.jpg",
+              src: "/projects/flight-computer-pcb/bringup.jpg",
               caption:
                 "The board during bring-up, wired to an ST-Link for SWD programming and debugging. The overlay shows the debug header pinout being wired against.",
             },
@@ -564,8 +561,7 @@ export const projects: Project[] = [
   {
     slug: "synthetic-grasp-data",
     title: "Synthetic Data Pipeline for Grasp Detection",
-    short: "Synthetic Data",
-    image: "/projects/synthetic-grasp-data.png",
+    image: "/projects/synthetic-grasp-data/lead.png",
     imageCaption:
       "One generated frame: object pose, surface materials, lighting and camera placement all randomized, with the annotation written out alongside it.",
     stack: ["Isaac Sim", "Omniverse Replicator", "YOLOv8", "Python"],
@@ -612,7 +608,7 @@ export const projects: Project[] = [
           ],
           figures: [
             {
-              src: "/projects/g1-detection.png",
+              src: "/projects/humanoid-control-stack/detection.png",
               caption:
                 "What the generated data buys: both handles and the wheelchair body detected on the wrist-camera view, each with the depth resolved for it in metres.",
             },
