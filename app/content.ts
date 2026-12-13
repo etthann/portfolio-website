@@ -4,7 +4,7 @@ export const profile = {
     "Computer Engineering at Toronto Metropolitan University. I write firmware and robotics software close to the hardware — control loops, sensor drivers, and the boards they run on.",
   location: "Toronto, Ontario",
   /** The highest-value line on the page - keep the terms current. */
-  availability: "Seeking Winter and Summer 2027 internships.",
+  availability: "Seeking Summer 2027 internships.",
   links: [
     { label: "GitHub", href: "https://github.com/etthann" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ethan-ieong" },
@@ -35,11 +35,10 @@ export const experience: Stint[] = [
     note: "Automated Excel reporting and data pulls in Python.",
   },
   {
-    when: "Sep 2024 — present",
+    when: "Sep 2024 — Dec 2026",
     role: "Control Systems Project Manager",
     org: "MetRocketry Design Team",
     note: "Software Lead 2025, Project Manager 2026. Avionics and active roll control.",
-    current: true,
   },
   {
     when: "May 2025 — Aug 2025",
@@ -48,14 +47,13 @@ export const experience: Stint[] = [
     note: "Remediated path traversal and SQL injection across 500+ static analysis findings.",
   },
   {
-    when: "Dec 2025 — present",
+    when: "Dec 2025 — Sep 2026",
     role: "Research Assistant",
     org: "Intelligent Systems & Robotics / Micro Manufacturing Lab, TMU",
     note: "Control and perception software for a Unitree G1 humanoid.",
-    current: true,
   },
   {
-    when: "Sep 2026 — Dec 2026",
+    when: "Sep 2026 — Apr 2027",
     role: "Firmware Developer Intern",
     org: "The Home Depot Canada",
     current: true,
@@ -117,7 +115,7 @@ export const projects: Project[] = [
       "ONNX Runtime",
       "Isaac Sim",
     ],
-    when: "Dec 2025 — present",
+    when: "Dec 2025 — Sep 2026",
     context:
       "Intelligent Systems & Robotics / Micro Manufacturing (ISRMM) Laboratory, TMU",
     blurb:
@@ -282,14 +280,14 @@ export const projects: Project[] = [
     image: "/projects/rocket-avionics/lead.png",
     imageCaption:
       "The canards bay: decks carrying the flight computer, battery, servos and the canard fins, stacked on standoffs inside the airframe.",
-    stack: ["C", "C++", "STM32F446", "FreeRTOS", "Eigen", "FatFs"],
-    when: "Sep 2024 — present",
+    stack: ["C", "C++", "STM32F446", "FreeRTOS", "FatFs"],
+    when: "Sep 2024 — Dec 2026",
     context: "MetRocketry Design Team",
     with: "Ranvir Singh",
     blurb:
       "FreeRTOS flight software that estimates attitude in real time and drives canard fins to cancel roll.",
     figures: [
-      { value: "10 ms", label: "actuator latency" },
+      { value: "221 us", label: "actuator latency" },
       { value: "6", label: "flight states" },
       { value: "7", label: "RTOS tasks" },
     ],
@@ -302,7 +300,7 @@ export const projects: Project[] = [
           body: [
             "Four stages run per cycle: sense, estimate, control, actuate. Sensors go in at the top and canard deflection comes out at the bottom.",
             "Logging and telemetry hang off the state estimate rather than sitting inside the loop, so nothing downstream can stall the part that is actually flying the rocket. A slow SD write cannot delay a fin command.",
-            "FreeRTOS runs on an STM32F446, generated out of CubeMX and built with CMake and Ninja. The attitude filter is C++ with Eigen, bridged into the C tasks, and logging goes through FatFs over SDIO.",
+            "FreeRTOS runs on an STM32F446, generated out of CubeMX and built with CMake and Ninja. The attitude filter is C++, bridged into the C tasks, and logging goes through FatFs over SDIO.",
           ],
           figures: [
             {
@@ -364,7 +362,7 @@ export const projects: Project[] = [
         {
           heading: "Estimation and control",
           body: [
-            "Attitude comes from a quaternion EKF written in C++ with Eigen. Altitude and vertical velocity come from a separate Kalman filter fusing the barometer with the accelerometer. Roll is rotation about the long axis of the rocket, which is the estimator's yaw, and the units are pinned down across the whole codebase: Pa, mg, m, m/s, degrees.",
+            "Attitude comes from a quaternion EKF written in C++. Altitude and vertical velocity come from a separate Kalman filter fusing the barometer with the accelerometer. Roll is rotation about the long axis of the rocket, which is the estimator's yaw, and the units are pinned down across the whole codebase: Pa, mg, m, m/s, degrees.",
             "The roll controller is PID, and it drives the fins through an aerodynamic force-to-deflection model that corrects for airspeed and air density. The same control effort produces the same roll authority on the pad and at altitude, which is what lets one set of gains work across the whole flight.",
           ],
           figures: [
