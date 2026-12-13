@@ -4,7 +4,7 @@ export const profile = {
     "Computer Engineering at Toronto Metropolitan University. I write firmware and robotics software close to the hardware — control loops, sensor drivers, and the boards they run on.",
   location: "Toronto, Ontario",
   /** The highest-value line on the page - keep the terms current. */
-  availability: "Seeking Winter and Summer 2027 internships.",
+  availability: "Seeking Summer 2027 internships.",
   links: [
     { label: "GitHub", href: "https://github.com/etthann" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ethan-ieong" },
@@ -55,7 +55,7 @@ export const experience: Stint[] = [
     current: true,
   },
   {
-    when: "Sep 2026 — Dec 2026",
+    when: "Sep 2026 — Apr 2027",
     role: "Firmware Developer Intern",
     org: "The Home Depot Canada",
     current: true,

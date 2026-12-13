@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Sigil from "../../components/Sigil";
 import { profile, projects, type Figure as Fig, type Section } from "../../content";
 
 type Params = { slug: string };
@@ -39,7 +40,7 @@ function Figure({
   const isVideo = /\.(mp4|webm)$/i.test(src);
 
   return (
-    <figure className="shot" data-portrait={portrait ? "true" : "false"}>
+    <figure className="shot" data-reveal data-portrait={portrait ? "true" : "false"}>
       {isVideo ? (
         // preload="none" so the reel costs nothing until someone presses play
         <video
@@ -75,8 +76,11 @@ function Figures({ items }: { items: Fig[] }) {
 
 function Block({ section }: { section: Section }) {
   return (
-    <section className="block">
-      <h2>{section.heading}</h2>
+    <section className="block" data-reveal>
+      <h2>
+        <span className="blockMark" aria-hidden="true" />
+        {section.heading}
+      </h2>
       {section.body.map((paragraph) => (
         <p key={paragraph.slice(0, 40)}>{paragraph}</p>
       ))}
@@ -134,19 +138,24 @@ export default async function ProjectPage({
       {/* one column, read straight down; figures break out wider than the text */}
       <article className="case">
         <p className="back">
-          <Link href="/">← {profile.name.join(" ")}</Link>
+          <Link href="/#pages">← Back to the grimoire</Link>
         </p>
 
-        <p className="caseIndex">
-          <span className="caseNum">{String(index + 1).padStart(2, "0")}</span>
-          <span>{project.when}</span>
-        </p>
-        <h1 className="caseTitle">{project.title}</h1>
+        <header className="caseHead">
+          <Sigil variant="mini" className="caseSigil" />
+          <p className="caseIndex">
+            <span className="caseNum">
+              Page {String(index + 1).padStart(2, "0")}
+            </span>
+            <span>{project.when}</span>
+          </p>
+          <h1 className="caseTitle">{project.title}</h1>
+        </header>
         <p className="caseLede">{project.detail.lede}</p>
 
         <Figure src={project.image} caption={project.imageCaption} />
 
-        <dl className="caseMeta">
+        <dl className="caseMeta" data-reveal>
           <div>
             <dt>Where</dt>
             <dd>{project.context}</dd>
@@ -172,7 +181,7 @@ export default async function ProjectPage({
         </dl>
 
         {project.figures ? (
-          <ul className="caseFigures">
+          <ul className="caseFigures" data-reveal>
             {project.figures.map((figure) => (
               <li key={figure.label}>
                 <b>{figure.value}</b>
@@ -186,7 +195,7 @@ export default async function ProjectPage({
           <Block key={section.heading} section={section} />
         ))}
 
-        <nav className="caseNav">
+        <nav className="caseNav" data-reveal>
           {previous ? (
             <Link href={`/projects/${previous.slug}`} className="caseNavItem">
               <span>Previous</span>
