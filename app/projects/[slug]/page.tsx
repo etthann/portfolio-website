@@ -75,7 +75,7 @@ function Figures({ items }: { items: Fig[] }) {
 
 function Block({ section }: { section: Section }) {
   return (
-    <section className="block">
+    <section className="block" data-reveal>
       <h2>{section.heading}</h2>
       {section.body.map((paragraph) => (
         <p key={paragraph.slice(0, 40)}>{paragraph}</p>
@@ -134,11 +134,13 @@ export default async function ProjectPage({
       {/* one column, read straight down; figures break out wider than the text */}
       <article className="case">
         <p className="back">
-          <Link href="/">← {profile.name.join(" ")}</Link>
+          <Link href="/#projects">← All projects</Link>
         </p>
 
         <p className="caseIndex">
-          <span className="caseNum">{String(index + 1).padStart(2, "0")}</span>
+          <span className="caseNum">
+            Project {String(index + 1).padStart(2, "0")}
+          </span>
           <span>{project.when}</span>
         </p>
         <h1 className="caseTitle">{project.title}</h1>
@@ -186,7 +188,7 @@ export default async function ProjectPage({
           <Block key={section.heading} section={section} />
         ))}
 
-        <nav className="caseNav">
+        <nav className="caseNav" data-reveal>
           {previous ? (
             <Link href={`/projects/${previous.slug}`} className="caseNavItem">
               <span>Previous</span>
