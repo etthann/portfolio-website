@@ -35,7 +35,7 @@ export const experience: Stint[] = [
     note: "Automated Excel reporting and data pulls in Python.",
   },
   {
-    when: "Sep 2024 — 2026",
+    when: "Sep 2024 — Dec 2026",
     role: "Control Systems Project Manager",
     org: "MetRocketry Design Team",
     note: "Software Lead 2025, Project Manager 2026. Avionics and active roll control.",
@@ -47,7 +47,7 @@ export const experience: Stint[] = [
     note: "Remediated path traversal and SQL injection across 500+ static analysis findings.",
   },
   {
-    when: "Dec 2025 — 2026",
+    when: "Dec 2025 — Sep 2026",
     role: "Research Assistant",
     org: "Intelligent Systems & Robotics / Micro Manufacturing Lab, TMU",
     note: "Control and perception software for a Unitree G1 humanoid.",
@@ -115,7 +115,7 @@ export const projects: Project[] = [
       "ONNX Runtime",
       "Isaac Sim",
     ],
-    when: "Dec 2025 — 2026",
+    when: "Dec 2025 — Sep 2026",
     context:
       "Intelligent Systems & Robotics / Micro Manufacturing (ISRMM) Laboratory, TMU",
     blurb:
@@ -281,7 +281,7 @@ export const projects: Project[] = [
     imageCaption:
       "The canards bay: decks carrying the flight computer, battery, servos and the canard fins, stacked on standoffs inside the airframe.",
     stack: ["C", "C++", "STM32F446", "FreeRTOS", "FatFs"],
-    when: "Sep 2024 — 2026",
+    when: "Sep 2024 — Dec 2026",
     context: "MetRocketry Design Team",
     with: "Ranvir Singh",
     blurb:
