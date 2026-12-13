@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Motion from "./components/Motion";
 import Reveal from "./components/Reveal";
 import SiteHeader from "./components/SiteHeader";
 import "./globals.css";
@@ -46,6 +47,7 @@ export default function RootLayout({
       <body>
         <SiteHeader />
         <Reveal />
+        <Motion />
         {children}
       </body>
     </html>

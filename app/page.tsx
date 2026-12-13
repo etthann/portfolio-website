@@ -1,15 +1,7 @@
 import Link from "next/link";
 import { experience, profile, projects } from "./content";
 
-/** Headline numbers for the strip under the hero. All from the resume and case studies. */
-const specs = [
-  { value: "221 us", label: "Canard actuator latency" },
-  { value: "500 Hz", label: "Humanoid control loop" },
-  { value: "50 Ω", label: "Impedance-matched RF feed" },
-  { value: "2.5 mm", label: "SDIO length match" },
-];
-
-const tools = ["C", "C++", "STM32", "FreeRTOS", "KiCad", "ROS 2", "Eigen", "Isaac Sim"];
+const tools = ["C", "C++", "STM32", "FreeRTOS", "KiCad", "ROS 2", "Isaac Sim"];
 
 export default function Home() {
   const [first, last] = profile.name;
@@ -19,7 +11,13 @@ export default function Home() {
   return (
     <main>
       {/* ---------- hero ---------- */}
-      <section className="hero">
+      <section className="hero" data-hero>
+        <div className="heroGlow" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="heroInner">
         <p className="pill">
           <span className="pillDot" aria-hidden="true" />
           {profile.availability}
@@ -39,19 +37,11 @@ export default function Home() {
             See the work
           </a>
         </div>
+        </div>
+        <a className="scrollCue" href="#highlights" aria-label="Scroll down">
+          <span />
+        </a>
 
-        <ul className="specs" aria-label="Key numbers">
-          {specs.map((spec, index) => (
-            <li
-              key={spec.label}
-              data-reveal
-              style={{ "--i": index } as React.CSSProperties}
-            >
-              <b>{spec.value}</b>
-              <span>{spec.label}</span>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* ---------- bento overview ---------- */}
@@ -61,28 +51,28 @@ export default function Home() {
             The short version.
           </h2>
           <div className="bento">
-            <article className="tile tileWide tileNow" data-reveal>
+            <article data-spotlight className="tile tileWide tileNow" data-reveal>
               <p className="tileEyebrow">Right now</p>
               <h3>Firmware Developer Intern</h3>
               <p className="tileBody">
                 The Home Depot Canada. Sep 2026 to Apr 2027.
               </p>
             </article>
-            <article className="tile" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+            <article data-spotlight className="tile" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
               <p className="tileEyebrow">Design team</p>
               <h3>MetRocketry</h3>
               <p className="tileBody">
                 Control Systems. Flight software and the board it runs on.
               </p>
             </article>
-            <article className="tile" data-reveal>
+            <article data-spotlight className="tile" data-reveal>
               <p className="tileEyebrow">Research</p>
               <h3>ISRMM Lab, TMU</h3>
               <p className="tileBody">
                 Control and perception software for a Unitree G1 humanoid.
               </p>
             </article>
-            <article className="tile tileWide" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+            <article data-spotlight className="tile tileWide" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
               <p className="tileEyebrow">Works in</p>
               <ul className="chips">
                 {tools.map((tool) => (
@@ -90,14 +80,14 @@ export default function Home() {
                 ))}
               </ul>
             </article>
-            <article className="tile tileBig" data-reveal>
+            <article data-spotlight className="tile tileBig" data-reveal>
               <p className="tileEyebrow">Graduating</p>
               <p className="tileStat">2028</p>
               <p className="tileBody">
                 B.Eng. Computer Engineering, Toronto Metropolitan University.
               </p>
             </article>
-            <article className="tile tileWide tileAvail" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+            <article data-spotlight className="tile tileWide tileAvail" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
               <p className="tileEyebrow">Available</p>
               <h3>Summer 2027 internships.</h3>
               <p className="tileBody">
@@ -136,7 +126,11 @@ export default function Home() {
                 data-reveal
                 style={{ "--i": index % 2 } as React.CSSProperties}
               >
-                <Link href={`/projects/${project.slug}`} className="promoLink">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="promoLink"
+                  data-spotlight
+                >
                   <span className="promoText">
                     <span className="promoEyebrow">
                       {project.context.includes("ISRMM")
@@ -147,7 +141,7 @@ export default function Home() {
                     <span className="promoBlurb">{project.blurb}</span>
                     <span className="chevLink">Read the case study</span>
                   </span>
-                  <span className="promoShot">
+                  <span className="promoShot" data-parallax>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={project.image} alt="" width={1600} height={1000} />
                   </span>
