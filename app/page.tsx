@@ -62,14 +62,14 @@ export default function Home() {
               <p className="tileEyebrow">Design team</p>
               <h3>MetRocketry</h3>
               <p className="tileBody">
-                Control Systems. Flight software and the board it runs on.
+                Control Systems lead. Flight software and the board it ran on.
               </p>
             </article>
             <article data-spotlight className="tile" data-reveal>
               <p className="tileEyebrow">Research</p>
               <h3>ISRMM Lab, TMU</h3>
               <p className="tileBody">
-                Control and perception software for a Unitree G1 humanoid.
+                Built control and perception software for a Unitree G1 humanoid.
               </p>
             </article>
             <article data-spotlight className="tile tileWide" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
