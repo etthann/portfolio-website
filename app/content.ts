@@ -289,7 +289,7 @@ export const projects: Project[] = [
     blurb:
       "FreeRTOS flight software that estimates attitude in real time and drives canard fins to cancel roll.",
     figures: [
-      { value: "10 ms", label: "actuator latency" },
+      { value: "221 us", label: "actuator latency" },
       { value: "6", label: "flight states" },
       { value: "7", label: "RTOS tasks" },
     ],
