@@ -1,183 +1,200 @@
 import Link from "next/link";
 import { experience, profile, projects } from "./content";
 
-/** The at-a-glance panel beside the intro. Facts only, all from the resume. */
-const facts = [
-  { label: "Now", value: "Firmware Developer Intern, The Home Depot Canada" },
-  { label: "Design team", value: "MetRocketry, Control Systems" },
-  { label: "Research", value: "ISRMM Lab, TMU" },
-  { label: "Graduating", value: "April 2028" },
-  { label: "Works in", value: "C, C++, STM32, FreeRTOS, KiCad, ROS 2" },
+/** Headline numbers for the strip under the hero. All from the resume and case studies. */
+const specs = [
+  { value: "221 us", label: "Canard actuator latency" },
+  { value: "500 Hz", label: "Humanoid control loop" },
+  { value: "50 Ω", label: "Impedance-matched RF feed" },
+  { value: "2.5 mm", label: "SDIO length match" },
 ];
 
-const linkIcons: Record<string, string> = {
-  GitHub:
-    "M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z",
-  LinkedIn:
-    "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1v5.4h-4v-4.8c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.88h-4v-11Z",
-  Email:
-    "M3 5.5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Zm.8 2 8.2 5.6 8.2-5.6",
-};
+const tools = ["C", "C++", "STM32", "FreeRTOS", "KiCad", "ROS 2", "Eigen", "Isaac Sim"];
 
 export default function Home() {
   const [first, last] = profile.name;
   const resume = profile.links.find((link) => link.href.endsWith(".pdf"));
-  const social = profile.links.filter((link) => link !== resume);
   const timeline = [...experience].reverse();
 
   return (
-    <main className="page">
+    <main>
+      {/* ---------- hero ---------- */}
       <section className="hero">
-        <div className="heroIntro">
-          <p className="badge">
-            <span className="badgeDot" aria-hidden="true" />
-            {profile.availability}
-          </p>
-          <h1 className="heroName">
-            {first} {last}
-          </h1>
-          <p className="heroRole">
-            Embedded firmware, hardware and robotics software
-          </p>
-          <p className="heroLede">{profile.standfirst}</p>
-          <div className="heroActions">
-            {resume ? (
-              <a className="button buttonPrimary" href={resume.href}>
-                View resume
-              </a>
-            ) : null}
-            <a className="button" href="#projects">
-              See projects
+        <p className="pill">
+          <span className="pillDot" aria-hidden="true" />
+          {profile.availability}
+        </p>
+        <h1 className="heroTitle">
+          {first} {last}.
+        </h1>
+        <p className="heroSub">Firmware, hardware and robotics software.</p>
+        <p className="heroLede">{profile.standfirst}</p>
+        <div className="heroCtas">
+          {resume ? (
+            <a className="btn" href={resume.href}>
+              View resume
             </a>
+          ) : null}
+          <a className="chevLink" href="#projects">
+            See the work
+          </a>
+        </div>
+
+        <ul className="specs" aria-label="Key numbers">
+          {specs.map((spec, index) => (
+            <li
+              key={spec.label}
+              data-reveal
+              style={{ "--i": index } as React.CSSProperties}
+            >
+              <b>{spec.value}</b>
+              <span>{spec.label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---------- bento overview ---------- */}
+      <section className="band bandGray" id="highlights">
+        <div className="wrap">
+          <h2 className="bandTitle" data-reveal>
+            The short version.
+          </h2>
+          <div className="bento">
+            <article className="tile tileWide tileNow" data-reveal>
+              <p className="tileEyebrow">Right now</p>
+              <h3>Firmware Developer Intern</h3>
+              <p className="tileBody">
+                The Home Depot Canada. Sep 2026 to Apr 2027.
+              </p>
+            </article>
+            <article className="tile" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+              <p className="tileEyebrow">Design team</p>
+              <h3>MetRocketry</h3>
+              <p className="tileBody">
+                Control Systems. Flight software and the board it runs on.
+              </p>
+            </article>
+            <article className="tile" data-reveal>
+              <p className="tileEyebrow">Research</p>
+              <h3>ISRMM Lab, TMU</h3>
+              <p className="tileBody">
+                Control and perception software for a Unitree G1 humanoid.
+              </p>
+            </article>
+            <article className="tile tileWide" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+              <p className="tileEyebrow">Works in</p>
+              <ul className="chips">
+                {tools.map((tool) => (
+                  <li key={tool}>{tool}</li>
+                ))}
+              </ul>
+            </article>
+            <article className="tile tileBig" data-reveal>
+              <p className="tileEyebrow">Graduating</p>
+              <p className="tileStat">2028</p>
+              <p className="tileBody">
+                B.Eng. Computer Engineering, Toronto Metropolitan University.
+              </p>
+            </article>
+            <article className="tile tileWide tileAvail" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+              <p className="tileEyebrow">Available</p>
+              <h3>Summer 2027 internships.</h3>
+              <p className="tileBody">
+                Embedded, hardware and robotics software. {profile.location}.
+              </p>
+              <div className="tileCtas">
+                {profile.links
+                  .filter((link) => !link.href.endsWith(".pdf"))
+                  .map((link) => (
+                    <a key={link.label} className="chevLink" href={link.href}>
+                      {link.label}
+                    </a>
+                  ))}
+              </div>
+            </article>
           </div>
-          <ul className="social">
-            {social.map((link) => (
-              <li key={link.label}>
-                <a href={link.href} aria-label={link.label} title={link.label}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" data-icon={link.label}>
-                    <path d={linkIcons[link.label] ?? ""} />
-                  </svg>
-                  <span>{link.label}</span>
-                </a>
+        </div>
+      </section>
+
+      {/* ---------- projects ---------- */}
+      <section className="band" id="projects">
+        <div className="wrap">
+          <h2 className="bandTitle" data-reveal>
+            Selected work.
+          </h2>
+          <ul className="promos">
+            {projects.map((project, index) => (
+              <li
+                key={project.slug}
+                className={
+                  index === 0 ||
+                  (index === projects.length - 1 && (projects.length - 1) % 2 === 1)
+                    ? "promo promoHero"
+                    : "promo"
+                }
+                data-reveal
+                style={{ "--i": index % 2 } as React.CSSProperties}
+              >
+                <Link href={`/projects/${project.slug}`} className="promoLink">
+                  <span className="promoText">
+                    <span className="promoEyebrow">
+                      {project.context.includes("ISRMM")
+                        ? "ISRMM Lab, TMU"
+                        : project.context}
+                    </span>
+                    <span className="promoTitle">{project.title}</span>
+                    <span className="promoBlurb">{project.blurb}</span>
+                    <span className="chevLink">Read the case study</span>
+                  </span>
+                  <span className="promoShot">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={project.image} alt="" width={1600} height={1000} />
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
+      </section>
 
-        <aside className="facts" aria-label="At a glance">
-          <p className="factsTitle">At a glance</p>
-          <dl>
-            {facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
+      {/* ---------- experience ---------- */}
+      <section className="band bandGray" id="experience">
+        <div className="wrap wrapNarrow">
+          <h2 className="bandTitle" data-reveal>
+            Experience.
+          </h2>
+          <ol className="rows" data-reveal>
+            {timeline.map((stint) => (
+              <li key={`${stint.org}-${stint.when}`} className="row">
+                <div className="rowMain">
+                  <h3>
+                    {stint.role}
+                    {stint.current ? <span className="nowTag">Now</span> : null}
+                  </h3>
+                  <p className="rowOrg">{stint.org}</p>
+                  {stint.note ? <p className="rowNote">{stint.note}</p> : null}
+                </div>
+                <p className="rowWhen">{stint.when}</p>
+              </li>
             ))}
-            <div>
-              <dt>Based in</dt>
-              <dd>{profile.location}</dd>
-            </div>
-          </dl>
-        </aside>
-      </section>
-
-      <section className="section" id="experience">
-        <div className="sectionHead" data-reveal>
-          <p className="eyebrow">Experience</p>
-          <h2>Where I&apos;ve worked</h2>
+          </ol>
         </div>
-        <ol className="timeline">
-          {timeline.map((stint, index) => (
-            <li
-              className="stint"
-              key={`${stint.org}-${stint.when}`}
-              data-current={stint.current ? "true" : "false"}
-              data-reveal
-              style={{ "--i": index } as React.CSSProperties}
-            >
-              <p className="when">
-                {stint.when}
-                {stint.current ? <span className="nowTag">Current</span> : null}
-              </p>
-              <div className="stintBody">
-                <h3>{stint.role}</h3>
-                <p className="org">{stint.org}</p>
-                {stint.note ? <p className="stintNote">{stint.note}</p> : null}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="section" id="projects">
-        <div className="sectionHead" data-reveal>
-          <p className="eyebrow">Projects</p>
-          <h2>Selected work</h2>
-        </div>
-        <ul className="cards">
-          {projects.map((project, index) => (
-            <li
-              className="cardCell"
-              key={project.slug}
-              data-reveal
-              style={{ "--i": index } as React.CSSProperties}
-            >
-              <Link className="card" href={`/projects/${project.slug}`}>
-                <span className="cardShot">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={project.image} alt="" width={1600} height={1000} />
-                </span>
-                <span className="cardText">
-                  <span className="cardMeta">
-                    {project.context.includes("ISRMM")
-                      ? "ISRMM Lab, TMU"
-                      : project.context}
-                    <span aria-hidden="true">·</span>
-                    {project.when}
-                  </span>
-                  <span className="cardTitle">{project.title}</span>
-                  <span className="cardBlurb">{project.blurb}</span>
-                  {project.figures ? (
-                    <span className="cardFigures">
-                      {project.figures.slice(0, 3).map((figure) => (
-                        <span key={figure.label}>
-                          <b>{figure.value}</b>
-                          {figure.label}
-                        </span>
-                      ))}
-                    </span>
-                  ) : null}
-                  <span className="tags">
-                    {project.stack.slice(0, 5).map((item) => (
-                      <i key={item}>{item}</i>
-                    ))}
-                  </span>
-                  <span className="cardGo">
-                    Read case study <i aria-hidden="true">→</i>
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <footer className="footer">
-        <div>
-          <p className="footerName">
-            {first} {last}
+        <div className="wrap footerInner">
+          <p>
+            {first} {last} · {profile.location}
           </p>
-          <p className="footerNote">
-            {profile.location}. {profile.availability}
-          </p>
+          <ul>
+            {profile.links.map((link) => (
+              <li key={link.label}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="footerLinks">
-          {profile.links.map((link) => (
-            <li key={link.label}>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
       </footer>
     </main>
   );

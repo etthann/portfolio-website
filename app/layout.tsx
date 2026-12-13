@@ -1,21 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Reveal from "./components/Reveal";
 import SiteHeader from "./components/SiteHeader";
 import "./globals.css";
 
-// Plex has a serifed capital I, so "Ieong" never reads as "leong"
-const sans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
+// Inter, self-hosted from the official release (SIL OFL, see fonts/Inter-OFL.txt).
+// Google's copy drops the cv08 feature, which gives capital I its serifs so
+// "Ieong" never reads as "leong". Apple devices still get SF Pro first.
+const inter = localFont({
+  src: "./fonts/InterVariable-latin.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -28,7 +23,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0f17" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
@@ -38,11 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={inter.variable}>
       <head>
         {/* apply the saved theme before first paint so the page never flashes */}
         <script
