@@ -111,65 +111,76 @@ export default function Home() {
       <section className="band" id="projects">
         <div className="wrap">
           <h2 className="bandTitle" data-reveal>
-            Selected work.
+            Projects.
           </h2>
-          <ul className="promos">
+          <ol className="features">
             {projects.map((project, index) => (
               <li
                 key={project.slug}
-                className={
-                  index === 0 ||
-                  (index === projects.length - 1 && (projects.length - 1) % 2 === 1)
-                    ? "promo promoHero"
-                    : "promo"
-                }
-                data-reveal
-                style={{ "--i": index % 2 } as React.CSSProperties}
+                className="feature"
+                data-flip={index % 2 === 1 ? "true" : "false"}
               >
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="promoLink"
-                  data-spotlight
+                  className="featureShot"
+                  data-parallax
+                  aria-hidden="true"
+                  tabIndex={-1}
                 >
-                  <span className="promoText">
-                    <span className="promoEyebrow">
-                      {project.context.includes("ISRMM")
-                        ? "ISRMM Lab, TMU"
-                        : project.context}
-                    </span>
-                    <span className="promoTitle">{project.title}</span>
-                    <span className="promoBlurb">{project.blurb}</span>
-                    <span className="chevLink">Read the case study</span>
-                  </span>
-                  <span className="promoShot" data-parallax>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={project.image} alt="" width={1600} height={1000} />
-                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={project.image} alt="" width={1600} height={1000} />
                 </Link>
+                <div className="featureText" data-reveal>
+                  <p className="featureNum">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <p className="featureEyebrow">
+                    {project.context.includes("ISRMM")
+                      ? "ISRMM Lab, TMU"
+                      : project.context}
+                    <span aria-hidden="true"> · </span>
+                    {project.when}
+                  </p>
+                  <h3 className="featureTitle">
+                    <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+                  </h3>
+                  <p className="featureBlurb">{project.blurb}</p>
+                  <p className="featureStack">{project.stack.join(" · ")}</p>
+                  <Link className="chevLink" href={`/projects/${project.slug}`}>
+                    Read the case study
+                  </Link>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
       {/* ---------- experience ---------- */}
-      <section className="band bandGray" id="experience">
+      <section className="band" id="experience">
         <div className="wrap wrapNarrow">
           <h2 className="bandTitle" data-reveal>
             Experience.
           </h2>
-          <ol className="rows" data-reveal>
-            {timeline.map((stint) => (
-              <li key={`${stint.org}-${stint.when}`} className="row">
-                <div className="rowMain">
+          <ol className="journey">
+            {timeline.map((stint, index) => (
+              <li
+                key={`${stint.org}-${stint.when}`}
+                className="step"
+                data-current={stint.current ? "true" : "false"}
+                data-reveal
+                style={{ "--i": index % 3 } as React.CSSProperties}
+              >
+                <p className="stepWhen">{stint.when}</p>
+                <span className="stepDot" aria-hidden="true" />
+                <div className="stepMain">
                   <h3>
                     {stint.role}
                     {stint.current ? <span className="nowTag">Now</span> : null}
                   </h3>
-                  <p className="rowOrg">{stint.org}</p>
-                  {stint.note ? <p className="rowNote">{stint.note}</p> : null}
+                  <p className="stepOrg">{stint.org}</p>
+                  {stint.note ? <p className="stepNote">{stint.note}</p> : null}
                 </div>
-                <p className="rowWhen">{stint.when}</p>
               </li>
             ))}
           </ol>
