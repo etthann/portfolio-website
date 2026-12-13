@@ -339,7 +339,7 @@ a:hover {
 }
 
 html[data-theme="dark"] .heroGlow span {
-  opacity: 0.42;
+  opacity: 0.24;
 }
 
 @keyframes drift1 {
