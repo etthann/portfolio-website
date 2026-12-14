@@ -42,7 +42,7 @@ export const experience: Stint[] = [
   },
   {
     when: "May 2025 — Aug 2025",
-    role: "Software Developer Intern",
+    role: "Full Stack Developer Intern",
     org: "First Insurance Funding of Canada",
     note: "Remediated path traversal and SQL injection across 500+ static analysis findings.",
   },
