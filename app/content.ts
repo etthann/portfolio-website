@@ -47,7 +47,7 @@ export const experience: Stint[] = [
     note: "Remediated path traversal and SQL injection across 500+ static analysis findings.",
   },
   {
-    when: "Dec 2025 — Sep 2026",
+    when: "Jan 2026 — Aug 2026",
     role: "Research Assistant",
     org: "Intelligent Systems & Robotics / Micro Manufacturing Lab, TMU",
     note: "Control and perception software for a Unitree G1 humanoid.",
@@ -115,7 +115,7 @@ export const projects: Project[] = [
       "ONNX Runtime",
       "Isaac Sim",
     ],
-    when: "Dec 2025 — Sep 2026",
+    when: "Jan 2026 — Aug 2026",
     context:
       "Intelligent Systems & Robotics / Micro Manufacturing (ISRMM) Laboratory, TMU",
     blurb:
